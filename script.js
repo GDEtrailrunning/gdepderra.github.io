@@ -97,8 +97,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const dataLine1 = {
     labels: ['Día 1', 'Día 2', 'Día 3'],
     datasets: [{
-      label: 'Km recorridos en Semana 45',
-      data: [15, 25, 32],
+      label: 'Km recorridos en Semana 47',
+      data: [12, 20, 20],
       borderColor: 'rgba(75, 192, 192, 1)',
       fill: true,
       tension: 0.1
@@ -108,8 +108,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const dataLine2 = {
     labels: ['Día 1', 'Día 2', 'Día 3'],
     datasets: [{
-      label: 'Km recorridos en Semana 46',
-      data: [15, 31, 28],
+      label: 'Km recorridos en Semana 48',
+      data: [7, 8, 7],
       borderColor: 'rgba(153, 102, 255, 1)',
       fill: true,
       tension: 0.1
