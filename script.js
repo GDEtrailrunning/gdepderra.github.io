@@ -95,10 +95,10 @@ document.addEventListener("DOMContentLoaded", function () {
   };
   // Datos para el gráfico de líneas (se crean solo si existen los canvas en el HTML)
   const dataLine1 = {
-    labels: ['Día 1', 'Día 2', 'Día 3'],
+    labels: ['Día 1', 'Día 2', 'Día 3', 'Día 4'],
     datasets: [{
-      label: 'Km recorridos en Semana 47',
-      data: [12, 20, 20],
+      label: 'Km recorridos en Semana 49',
+      data: [4, 32, 30, 32],
       borderColor: 'rgba(75, 192, 192, 1)',
       fill: true,
       tension: 0.1
@@ -108,8 +108,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const dataLine2 = {
     labels: ['Día 1', 'Día 2', 'Día 3'],
     datasets: [{
-      label: 'Km recorridos en Semana 48',
-      data: [7, 8, 7],
+      label: 'Km recorridos en Semana 50',
+      data: [10, 12, 15],
       borderColor: 'rgba(153, 102, 255, 1)',
       fill: true,
       tension: 0.1
