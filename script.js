@@ -1,7 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Ejecutar la actualización de días y programarla diariamente
-  actualizarDiasRestantes();
-  setInterval(actualizarDiasRestantes, 24 * 60 * 60 * 1000); // Actualizar cada 24h
  
   const chartFontFamily = '"Tajawal", Arial, sans-serif';
   const sharedChartOptions = {
@@ -144,18 +141,42 @@ const myChartLine1 = new Chart(document.getElementById('myChart-line-1'), {
   }
 });
 
-function actualizarDiasRestantes() {
-  // Fecha objetivo fija
-  const objetivoDate = new Date('2026-12-07');
-  const currentDate = new Date();
-  const timeDiff = objetivoDate - currentDate;
-  const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((timeDiff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((timeDiff / (1000 * 60)) % 60);
-  const seconds = Math.floor((timeDiff / 1000) % 60);
-  const countdownElement = document.getElementById('countdown');
-  countdownElement.innerHTML = `<span class="cuenta-regresiva-titulo">CUENTA REGRESIVA</span><br><span class="cuenta-regresiva-numero">${days}d : ${hours}h : ${minutes}m : ${seconds}s</span>`;
+const etapas = [
+  { nombre: "Etapa 1", fecha: new Date(2026, 11, 7, 8, 0, 0) },
+  { nombre: "Etapa 2", fecha: new Date(2026, 11, 8, 8, 0, 0) },
+  { nombre: "Etapa 3", fecha: new Date(2026, 11, 9, 8, 0, 0) }
+];
+
+const countdownElement = document.getElementById("countdown");
+
+function actualizarCuentaRegresiva() {
+  const ahora = new Date();
+  const proximaEtapa = etapas.find(etapa => etapa.fecha > ahora);
+
+  if (!proximaEtapa) {
+    countdownElement.hidden = true;
+    clearInterval(reloj);
+    return;
+  }
+
+  countdownElement.hidden = false;
+
+  const restante = proximaEtapa.fecha - ahora;
+  const dias = Math.floor(restante / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((restante / (1000 * 60 * 60)) % 24);
+  const minutos = Math.floor((restante / (1000 * 60)) % 60);
+  const segundos = Math.floor((restante / 1000) % 60);
+
+  countdownElement.innerHTML = `
+    <span class="cuenta-regresiva-titulo">CUENTA REGRESIVA — ${proximaEtapa.nombre}</span>
+    <br>
+    <span class="cuenta-regresiva-numero">
+      ${dias}d : ${horas}h : ${minutos}m : ${segundos}s
+    </span>`;
 }
+
+const reloj = setInterval(actualizarCuentaRegresiva, 1000);
+actualizarCuentaRegresiva();
 
 
 });
