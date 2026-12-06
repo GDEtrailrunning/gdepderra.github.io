@@ -113,38 +113,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }]
   };
 
-// Configuración del gráfico de líneas
-
-
-// Seleccione los contextos de los <canvas> y cree los gráficos
-const myChartLine1 = new Chart(document.getElementById('myChart-line-1'), {
-  type: 'line',
-  data: dataLine1, // Puede cambiar esto a dataLine2 para mostrar el gráfico de la segunda sección
-  options: {
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    }
-  }
-});
-
- const myChartLine2 = new Chart(document.getElementById('myChart-line-2'), {
-  type: 'line',
-  data: dataLine2,
-  options: {
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    }
-  }
-});
 
 const etapas = [
-  { nombre: "Etapa 1", fecha: new Date(2026, 11, 7, 8, 0, 0) },
-  { nombre: "Etapa 2", fecha: new Date(2026, 11, 8, 8, 0, 0) },
-  { nombre: "Etapa 3", fecha: new Date(2026, 11, 9, 8, 0, 0) }
+  { nombre: "Etapa 1", fecha: new Date(2026, 11, 9, 8, 0, 0) },
+  { nombre: "Etapa 2", fecha: new Date(2026, 11, 10, 8, 0, 0) },
+  { nombre: "Etapa 3", fecha: new Date(2026, 11, 11, 8, 0, 0) }
 ];
 
 const countdownElement = document.getElementById("countdown");
